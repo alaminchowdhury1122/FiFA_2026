@@ -70,7 +70,7 @@ def show_schedule(matches):
             t = m["local_time"].strftime("%I:%M %p")
             if m["local_time"] < now:
                 score_part = f"  ⚽ {m['score']}" if m["score"] else ""
-                status = f"🔴 শেষ/LIVE{score_part}"
+                status = f"🔴 End/LIVE{score_part}"
             else:
                 mins_left = int((m["local_time"] - now).total_seconds() / 60)
                 hrs = mins_left // 60
@@ -80,10 +80,10 @@ def show_schedule(matches):
             print(f"  🏆  {m['name']}")
             print(f"      ⏰ {t}  |  {status}  [{grp}]")
     else:
-        print("  আজকে কোনো match নেই")
+        print(" There's no match today")
 
     print("\n" + "="*50)
-    print(f"📅 কালকের matches  ({tomorrow.strftime('%d %b %Y')})")
+    print(f"📅 Tomorrow matches  ({tomorrow.strftime('%d %b %Y')})")
     print("="*50)
     if tomorrow_matches:
         for m in tomorrow_matches:
@@ -92,7 +92,7 @@ def show_schedule(matches):
             print(f"  🏆  {m['name']}")
             print(f"      ⏰ {t}  |  [{grp}]")
     else:
-        print("  কালকে কোনো match নেই")
+        print(" There's no match tomorrow")
     print()
 
 
