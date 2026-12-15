@@ -49,7 +49,7 @@ def show_schedule(matches):
     tomorrow_matches  = [m for m in matches if m["local_time"].date() == tomorrow]
 
     print("\n" + "="*50)
-    print(f"📊 গতকালের results  ({yesterday.strftime('%d %b %Y')})")
+    print(f"📊 yesterday results  ({yesterday.strftime('%d %b %Y')})")
     print("="*50)
     if yesterday_matches:
         for m in yesterday_matches:
@@ -60,10 +60,10 @@ def show_schedule(matches):
             else:
                 print(f"  ❓  {m['name']}  ⏰ {t}  (score আসেনি)")
     else:
-        print("  গতকাল কোনো match ছিল না")
+        print(" There was no match yesterday")
 
     print("\n" + "="*50)
-    print(f"📅 আজকের matches  ({today.strftime('%d %b %Y')})")
+    print(f"📅 Today matches  ({today.strftime('%d %b %Y')})")
     print("="*50)
     if today_matches:
         for m in today_matches:
