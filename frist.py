@@ -102,7 +102,7 @@ def ensure_notify_script():
         '#!/bin/bash\n'
         'export DISPLAY=:0\n'
         'export XAUTHORITY=$HOME/.Xauthority\n'
-        'notify-send "$3" "⏰ $1\nকিক অফ: $2" --urgency=critical --expire-time=15000\n'
+        'notify-send "$3" "⏰ $1\nKick off: $2" --urgency=critical --expire-time=15000\n'
     )
     with open(SCRIPT_PATH, "w") as f:
         f.write(script)
@@ -136,13 +136,13 @@ def write_crontab(matches):
         new_entries.append(
             f'0 21 {day_before.day} {day_before.month} * '
             f'DISPLAY=:0 XAUTHORITY=$HOME/.Xauthority '
-            f'{SCRIPT_PATH} "কাল: {name}" "{kickoff_str}" "🗓️ আগামীকালের Match"'
+            f'{SCRIPT_PATH} "Tomorrow: {name}" "{kickoff_str}" "🗓️ Yesterday Match"'
         )
 
     all_lines = clean + ["# === Match Reminders (auto) ==="] + new_entries
     subprocess.run(["crontab", "-"], input="\n".join(all_lines) + "\n", text=True)
-    print(f"✅ {len(future)} টা match এর reminder set!")
-    print(f"   (প্রতিটায় ২টা করে: ৩০ মিনিট আগে + ১ দিন আগে রাত ৯টায়)")
+    print(f"✅ {len(future)} match reminder set!")
+    print(f"   (30 minutes ago + Before 1 day 9.00 PM)")
 
 
 if __name__ == "__main__":
